@@ -1,0 +1,233 @@
+{
+  "moon": {
+    "name": "Earth's Moon",
+    "type": "natural_satellite",
+    "parent_planet": "Earth",
+    "radius_km": 1737.4,
+    "radius_earth": 0.272,
+    "mass_kg": "7.342 × 10²²",
+    "mass_earth": 0.0123,
+    "density_g_cm3": 3.344,
+    "distance_from_parent_km": 384400,
+    "orbital_period_days": 27.32,
+    "rotation_period_days": 27.32,
+    "color": "#C0C0C0",
+    "description": "Earth's natural satellite, causing tides and stabilizing our planet's rotation",
+    "fascinating_facts": [
+      "Formed 4.5 billion years ago from collision between Earth and Theia (Mars-sized object)",
+      "Only natural satellite relative to parent planet size - 1/4 Earth's diameter",
+      "Synchronous rotation - same face always points toward Earth",
+      "1.5 inches (3.8 cm) recession from Earth per year",
+      "No atmosphere or weather - preserved ancient impact record"
+    ],
+    "current_missions": [
+      "Artemis program: Returning humans to Moon, including first woman and person of color",
+      "China's Chang'e missions: Robotic sample return and lunar exploration"
+    ],
+    "surface_features": "Ancient impact craters, smooth mare plains, and highland regions"
+  },
+  "phobos": {
+    "name": "Phobos",
+    "type": "mars_moon",
+    "parent_planet": "Mars",
+    "radius_km": 11.08,
+    "mass_kg": "1.0659 × 10¹⁶",
+    "density_g_cm3": 1.872,
+    "distance_from_parent_km": 9376,
+    "orbital_period_days": 0.319,
+    "color": "#8B7355",
+    "description": "Closest moon to any planet in solar system",
+    "fascinating_facts": [
+      "Closest moon to any planet in solar system",
+      "Heavily cratered with Stickney crater (9.5 km diameter)",
+      "Groove patterns radiating from Stickney crater",
+      "Will either crash into Mars or break up into ring in 50-100 million years"
+    ],
+    "surface_features": "Large Stickney crater dominates the surface"
+  },
+  "deimos": {
+    "name": "Deimos",
+    "type": "mars_moon",
+    "parent_planet": "Mars",
+    "radius_km": 6.2,
+    "mass_kg": "1.4762 × 10¹⁵",
+    "density_g_cm3": 1.471,
+    "distance_from_parent_km": 23458,
+    "orbital_period_days": 1.263,
+    "color": "#A0896B",
+    "description": "Small, smooth moon of Mars with asteroid-like characteristics",
+    "fascinating_facts": [
+      "Smoothest surface in solar system - very few craters",
+      "Asteroid-like composition and appearance",
+      "Orbits higher than Phobos, outside synchronous orbit",
+      "Farthest of Mars' two moons"
+    ],
+    "surface_features": "Smooth, cratered surface with few impact features"
+  },
+  "io": {
+    "name": "Io",
+    "type": "galilean_moon",
+    "parent_planet": "Jupiter",
+    "radius_km": 1821.6,
+    "radius_earth": 0.286,
+    "mass_kg": "8.9319 × 10²²",
+    "distance_from_parent_km": 421700,
+    "orbital_period_days": 1.769,
+    "rotation_period_days": 1.769,
+    "color": "#F4D03F",
+    "description": "Most volcanic body in solar system with 1000+ active volcanoes",
+    "fascinating_facts": [
+      "Most volcanic body in solar system - over 1000 active volcanoes",
+      "Yellow-orange color from sulfur deposits",
+      "Tidal heating from Jupiter creates extreme volcanic activity",
+      "Lost its water early due to intense radiation and heating",
+      "Mountains can reach 25 km height - higher than any Earth volcano"
+    ],
+    "surface_features": "Sulfur plains, active volcanoes, and towering mountains",
+    "current_missions": [
+      "JUICE mission will conduct flybys starting 2031"
+    ]
+  },
+  "europa": {
+    "name": "Europa",
+    "type": "galilean_moon",
+    "parent_planet": "Jupiter",
+    "radius_km": 1560.8,
+    "radius_earth": 0.245,
+    "mass_kg": "4.7998 × 10²²",
+    "distance_from_parent_km": 671100,
+    "orbital_period_days": 3.551,
+    "rotation_period_days": 3.551,
+    "color": "#D5E8D4",
+    "description": "Ocean world with potential subsurface ocean and signs of life",
+    "fascinating_facts": [
+      "Likely has a subsurface ocean with 2-3x Earth's ocean volume",
+      "Surface is smooth ice with few craters - active surface",
+      "Water plume eruptions observed by Hubble Space Telescope",
+      "Tidal heating keeps ocean liquid beneath ice shell",
+      "Strong candidate for extraterrestrial life"
+    ],
+    "surface_features": "Smooth ice crust with cracks and possible vents",
+    "current_missions": [
+      "Europa Clipper: Launched 2024, arriving 2030",
+      "JUICE mission will conduct flybys starting 2031"
+    ]
+  },
+  "ganymede": {
+    "name": "Ganymede",
+    "type": "galilean_moon",
+    "parent_planet": "Jupiter",
+    "radius_km": 2634.1,
+    "radius_earth": 0.413,
+    "mass_kg": "1.4819 × 10²³",
+    "distance_from_parent_km": 1070400,
+    "orbital_period_days": 7.155,
+    "rotation_period_days": 7.155,
+    "color": "#A8A8A8",
+    "description": "Largest moon in solar system, larger than Mercury",
+    "fascinating_facts": [
+      "Largest moon in solar system - larger than planet Mercury",
+      "Only moon with its own magnetic field",
+      "Subsurface ocean beneath ice shell",
+      "Surface shows evidence of complex geological history",
+      "Composed of equal parts rock and ice"
+    ],
+    "surface_features": "Dark, cratered regions and lighter, grooved terrains",
+    "current_missions": [
+      "JUICE mission will conduct 35 flybys starting 2031"
+    ]
+  },
+  "callisto": {
+    "name": "Callisto",
+    "type": "galilean_moon",
+    "parent_planet": "Jupiter",
+    "radius_km": 2410.3,
+    "radius_earth": 0.378,
+    "mass_kg": "1.0759 × 10²³",
+    "distance_from_parent_km": 1882700,
+    "orbital_period_days": 16.689,
+    "rotation_period_days": 16.689,
+    "color": "#696969",
+    "description": "Ancient, heavily cratered moon with ancient surface",
+    "fascinating_facts": [
+      "Most heavily cratered surface in solar system",
+      "Ancient surface preserves early solar system history",
+      "May have subsurface ocean but not confirmed",
+      "Farthest of Jupiter's four Galilean moons",
+      "Same face always points toward Jupiter (tidal locking)"
+    ],
+    "surface_features": "Heavily cratered, ancient landscape with bright spots"
+  },
+  "titan": {
+    "name": "Titan",
+    "type": "saturn_moon",
+    "parent_planet": "Saturn",
+    "radius_km": 2574.7,
+    "radius_earth": 0.404,
+    "mass_kg": "1.3452 × 10²³",
+    "distance_from_parent_km": 1221870,
+    "orbital_period_days": 15.945,
+    "rotation_period_days": 15.945,
+    "color": "#DEB887",
+    "description": "Only moon with thick atmosphere, orange sky and methane lakes",
+    "fascinating_facts": [
+      "Only moon with thick atmosphere - 1.5x Earth's pressure",
+      "Orange sky from organic haze particles",
+      "Methane lakes and rivers - similar to Earth's water cycle",
+      "Pressure and temperature support liquid methane/ethane",
+      "Could support life forms adapted to cold methane"
+    ],
+    "surface_features": "Hydrocarbon lakes, dunes, and mountains",
+    "current_missions": [
+      "Dragonfly: Helicopter mission launching 2028, arriving 2034"
+    ]
+  },
+  "enceladus": {
+    "name": "Enceladus",
+    "type": "saturn_moon",
+    "parent_planet": "Saturn",
+    "radius_km": 252.1,
+    "mass_kg": "1.0802 × 10²⁰",
+    "density_g_cm3": 1.609,
+    "distance_from_parent_km": 238042,
+    "orbital_period_days": 1.370,
+    "rotation_period_days": 1.370,
+    "color": "#F5F5DC",
+    "description": "Icy moon with water plumes and subsurface ocean",
+    "fascinating_facts": [
+      "Water geysers erupt from south polar region",
+      "Subsurface ocean 10 km deep under ice shell",
+      "Tidal heating keeps ocean liquid",
+      "Plumes contain salt, suggesting contact with rock",
+      "Could support microbial life"
+    ],
+    "surface_features": "Smooth ice surface with tiger stripe fractures",
+    "current_missions": [
+      "Cassini data continues to reveal new findings"
+    ]
+  },
+  "triton": {
+    "name": "Triton",
+    "type": "neptune_moon",
+    "parent_planet": "Neptune",
+    "radius_km": 1353.4,
+    "radius_earth": 0.212,
+    "mass_kg": "2.139 × 10²²",
+    "density_g_cm3": 2.061,
+    "distance_from_parent_km": 354759,
+    "orbital_period_days": -5.877,
+    "color": "#E6E6FA",
+    "description": "Captured Kuiper Belt object with active geysers",
+    "fascinating_facts": [
+      "Captured Kuiper Belt object - retrograde orbit",
+      "Active nitrogen geysers observed by Voyager 2",
+      "Retrograde orbit suggests it formed elsewhere",
+      "Thin atmosphere with seasonal changes",
+      "Surface temperature -235°C (-391°F)"
+    ],
+    "surface_features": "Cantaloupe terrain and nitrogen ice plains",
+    "current_missions": [
+      "Future missions to Neptune may include Triton exploration"
+    ]
+  }
+}
