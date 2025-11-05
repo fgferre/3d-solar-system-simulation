@@ -1,0 +1,263 @@
+{
+  "sun": {
+    "name": "Sun",
+    "type": "star",
+    "radius_km": 696000,
+    "radius_earth": 109.1,
+    "mass_kg": "1.989 × 10³⁰",
+    "mass_earth": 332946,
+    "density_g_cm3": 1.408,
+    "surface_temp_k": 5778,
+    "core_temp_k": 15000000,
+    "distance_from_earth": "1 AU (149.6 million km)",
+    "orbital_period_days": null,
+    "number_of_moons": 8,
+    "atmosphere": "Hydrogen (73%), Helium (25%), Oxygen, Carbon, Iron",
+    "color": "#FDB813",
+    "description": "Our nearest star, providing light and energy to all planets in the solar system",
+    "fascinating_facts": [
+      "Contains 99.86% of the total mass of our solar system",
+      "Surface temperature: 5,778 K (5,505°C/9,941°F)",
+      "Core temperature reaches 15 million°C (27 million°F)",
+      "Parker Solar Probe made closest-ever approach in December 2024",
+      "Generates energy through nuclear fusion, converting 600 million tons of hydrogen to helium every second"
+    ],
+    "current_missions": [
+      "Parker Solar Probe: Revolutionary mission to study solar wind origin and coronal heating",
+      "Solar Orbiter (ESA/NASA): Launched 2020 to study solar poles and heliospheric physics",
+      "SDO (Solar Dynamics Observatory): Continuously monitors solar activity since 2010"
+    ]
+  },
+  "mercury": {
+    "name": "Mercury",
+    "type": "terrestrial_planet",
+    "radius_km": 2439.7,
+    "radius_earth": 0.383,
+    "mass_kg": "3.301 × 10²³",
+    "mass_earth": 0.0553,
+    "density_g_cm3": 5.427,
+    "surface_temp_celsius": "-173°C to 427°C (-280°F to 800°F)",
+    "distance_from_sun_km": 57910000,
+    "distance_from_sun_au": 0.39,
+    "orbital_period_days": 87.97,
+    "rotation_period_hours": 1407.6,
+    "number_of_moons": 0,
+    "atmosphere": "Extremely thin exosphere (Sodium, Potassium, Helium)",
+    "color": "#8C7853",
+    "description": "The smallest and innermost planet, closest to the Sun",
+    "fascinating_facts": [
+      "Smallest planet in solar system with 0.055 Earth masses",
+      "Has extreme temperature variations: -173°C to 427°C (-280°F to 800°F)",
+      "3:2 orbital resonance - rotates 3 times for every 2 orbits around Sun",
+      "Evidence of water ice in permanently shadowed polar craters",
+      "Large metallic core makes up 75% of planet's radius"
+    ],
+    "current_missions": [
+      "BepiColombo mission (ESA/JAXA): En route for 2025 arrival",
+      "MESSENGER findings: Water ice in permanently shadowed craters"
+    ]
+  },
+  "venus": {
+    "name": "Venus",
+    "type": "terrestrial_planet",
+    "radius_km": 6051.8,
+    "radius_earth": 0.949,
+    "mass_kg": "4.867 × 10²⁴",
+    "mass_earth": 0.815,
+    "density_g_cm3": 5.243,
+    "surface_temp_celsius": "464°C (867°F)",
+    "distance_from_sun_km": 108200000,
+    "distance_from_sun_au": 0.72,
+    "orbital_period_days": 224.70,
+    "rotation_period_hours": -5832.5,
+    "number_of_moons": 0,
+    "atmosphere": "96.5% Carbon Dioxide, 3.5% Nitrogen (92x Earth's pressure)",
+    "color": "#FFC649",
+    "description": "Earth's 'sister planet' with similar size but vastly different environment",
+    "fascinating_facts": [
+      "Earth's 'sister planet' with similar size but vastly different environment",
+      "Surface pressure: 92 times Earth's (equivalent to being 1km underwater)",
+      "Temperature: 464°C (867°F) - hottest planet in solar system",
+      "Runs backwards - rotates clockwise (retrograde rotation)",
+      "Cloud-top winds: 360 km/h around planet in 4-5 days"
+    ],
+    "current_missions": [
+      "DAVINCI: Atmospheric probe mission for early 2030s",
+      "VERITAS: Orbital mapping mission for 2031 (delayed but reinstated)"
+    ]
+  },
+  "earth": {
+    "name": "Earth",
+    "type": "terrestrial_planet",
+    "radius_km": 6371,
+    "radius_earth": 1.0,
+    "mass_kg": "5.972 × 10²⁴",
+    "mass_earth": 1.0,
+    "density_g_cm3": 5.514,
+    "surface_temp_celsius": "-88°C to 58°C",
+    "distance_from_sun_km": 149600000,
+    "distance_from_sun_au": 1.0,
+    "orbital_period_days": 365.25,
+    "rotation_period_hours": 23.93,
+    "number_of_moons": 1,
+    "atmosphere": "78% Nitrogen, 21% Oxygen, 1% other gases",
+    "color": "#6B93D6",
+    "description": "Our home planet, the only known world with life",
+    "fascinating_facts": [
+      "Only known planet to harbor life in the universe",
+      "Surface covered by 71% water - unique in solar system",
+      "Strong magnetic field protects atmosphere from solar wind stripping",
+      "Perfect distance from Sun (habitable zone) for liquid water",
+      "Has large iron core creating powerful magnetic dynamo"
+    ],
+    "current_missions": [
+      "ISS: International Space Station continuous human presence since 2000",
+      "Landsat: Earth observation satellites for environmental monitoring"
+    ]
+  },
+  "mars": {
+    "name": "Mars",
+    "type": "terrestrial_planet",
+    "radius_km": 3389.5,
+    "radius_earth": 0.532,
+    "mass_kg": "6.39 × 10²³",
+    "mass_earth": 0.107,
+    "density_g_cm3": 3.933,
+    "surface_temp_celsius": "-87°C to -5°C (-125°F to 23°F)",
+    "distance_from_sun_km": 227900000,
+    "distance_from_sun_au": 1.52,
+    "orbital_period_days": 686.97,
+    "rotation_period_hours": 24.62,
+    "number_of_moons": 2,
+    "atmosphere": "95% Carbon Dioxide, 3% Nitrogen, 2% Argon",
+    "color": "#CD5C5C",
+    "description": "The red planet, home to the largest volcano in the solar system",
+    "fascinating_facts": [
+      "Red planet appearance due to iron oxide (rust) on surface",
+      "Olympus Mons: Largest volcano in solar system (21 km high, 3× Mount Everest)",
+      "Valles Marineris: Grand Canyon of Mars - 4,000 km long, 7 km deep",
+      "Evidence of past flowing water: Ancient riverbeds, deltas, lakebeds",
+      "Day length: 24.6 hours - very similar to Earth"
+    ],
+    "current_missions": [
+      "Mars 2020 Perseverance: Currently exploring Jezero Crater for ancient life signs",
+      "Ingenuity helicopter: First powered flight on another planet"
+    ]
+  },
+  "jupiter": {
+    "name": "Jupiter",
+    "type": "gas_giant",
+    "radius_km": 69911,
+    "radius_earth": 10.97,
+    "mass_kg": "1.898 × 10²⁷",
+    "mass_earth": 317.8,
+    "density_g_cm3": 1.326,
+    "surface_temp_celsius": "-145°C (-234°F)",
+    "distance_from_sun_km": 778500000,
+    "distance_from_sun_au": 5.20,
+    "orbital_period_days": 4332.59,
+    "rotation_period_hours": 9.93,
+    "number_of_moons": 95,
+    "atmosphere": "89% Hydrogen, 10% Helium, 1% other compounds",
+    "color": "#D8CA9D",
+    "description": "The largest planet - 11 Earth diameters, 318 Earth masses",
+    "fascinating_facts": [
+      "Largest planet - 11 Earth diameters, 318 Earth masses",
+      "Great Red Spot: Storm system larger than Earth, raging for centuries",
+      "4 large Galilean moons discovered by Galileo in 1610",
+      "95+ known moons - solar system leader in moon count",
+      "Powerful magnetic field - strongest in solar system"
+    ],
+    "current_missions": [
+      "JUICE mission (ESA): 35 flybys of Ganymede, Callisto, and Europa (2031 arrival)",
+      "Juno mission: Orbiting Jupiter since 2016, studying interior and magnetic field"
+    ]
+  },
+  "saturn": {
+    "name": "Saturn",
+    "type": "gas_giant",
+    "radius_km": 58232,
+    "radius_earth": 9.14,
+    "mass_kg": "5.683 × 10²⁶",
+    "mass_earth": 95.2,
+    "density_g_cm3": 0.687,
+    "surface_temp_celsius": "-178°C (-288°F)",
+    "distance_from_sun_km": 1434000000,
+    "distance_from_sun_au": 9.58,
+    "orbital_period_days": 10759.22,
+    "rotation_period_hours": 10.7,
+    "number_of_moons": 146,
+    "atmosphere": "96% Hydrogen, 3% Helium, 1% other compounds",
+    "color": "#FAD5A5",
+    "description": "The ringed planet, famous for its spectacular ice rings",
+    "fascinating_facts": [
+      "Spectacular ring system made of ice and rock particles",
+      "Lowest density of any planet - could float in water",
+      "145+ known moons - tie with Jupiter for most moons",
+      "Hexagonal storm at north pole - stable weather pattern",
+      "Largest moon Titan: Only moon with thick atmosphere"
+    ],
+    "current_missions": [
+      "Cassini legacy: Most comprehensive Saturn system study",
+      "Dragonfly (NASA): Titan mission launching for 2034 arrival"
+    ]
+  },
+  "uranus": {
+    "name": "Uranus",
+    "type": "ice_giant",
+    "radius_km": 25362,
+    "radius_earth": 3.98,
+    "mass_kg": "8.681 × 10²⁵",
+    "mass_earth": 14.5,
+    "density_g_cm3": 1.318,
+    "surface_temp_celsius": "-224°C (-371°F)",
+    "distance_from_sun_km": 2871000000,
+    "distance_from_sun_au": 19.22,
+    "orbital_period_days": 30685.4,
+    "rotation_period_hours": -17.24,
+    "number_of_moons": 27,
+    "atmosphere": "83% Hydrogen, 15% Helium, 2% Methane",
+    "color": "#4FD0E7",
+    "description": "An ice giant that rotates on its side, giving it extreme seasons",
+    "fascinating_facts": [
+      "Rotates on its side - axial tilt of 97.8°",
+      "Cyan color from methane absorption in atmosphere",
+      "13 faint ring system discovered 1977",
+      "27 known moons with unique mythological names",
+      "Coldest planetary atmosphere in solar system (-224°C)"
+    ],
+    "current_missions": [
+      "Voyager 2 flyby: Only close-up observations (1986)",
+      "Future missions: Potential dedicated ice giant explorer"
+    ]
+  },
+  "neptune": {
+    "name": "Neptune",
+    "type": "ice_giant",
+    "radius_km": 24622,
+    "radius_earth": 3.87,
+    "mass_kg": "1.024 × 10²⁶",
+    "mass_earth": 17.1,
+    "density_g_cm3": 1.638,
+    "surface_temp_celsius": "-218°C (-360°F)",
+    "distance_from_sun_km": 4499000000,
+    "distance_from_sun_au": 30.05,
+    "orbital_period_days": 60189,
+    "rotation_period_hours": 16.11,
+    "number_of_moons": 16,
+    "atmosphere": "80% Hydrogen, 19% Helium, 1% Methane",
+    "color": "#4B70DD",
+    "description": "The farthest planet from Sun, known for its supersonic winds",
+    "fascinating_facts": [
+      "Farthest known planet from Sun - 30 AU distance",
+      "Deep blue color from methane and other absorbers",
+      "Strongest winds in solar system - up to 2,100 km/h",
+      "Great Dark Spot: Large storm system like Jupiter's Great Red Spot",
+      "13 known moons including Triton with retrograde orbit"
+    ],
+    "current_missions": [
+      "Voyager 2 flyby: Only close-up observations (1989)",
+      "Future missions: Potential dedicated Neptune explorer"
+    ]
+  }
+}
