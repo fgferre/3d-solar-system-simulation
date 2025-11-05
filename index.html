@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Solar System Simulation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        /* Design Tokens - Modern Minimalism Premium */
+        :root {
+            --primary-50: #E6F0FF;
+            --primary-100: #CCE0FF;
+            --primary-500: #0066FF;
+            --primary-600: #0052CC;
+            --primary-900: #003D99;
+            
+            --neutral-50: #FAFAFA;
+            --neutral-100: #F5F5F5;
+            --neutral-200: #E5E5E5;
+            --neutral-500: #A3A3A3;
+            --neutral-700: #404040;
+            --neutral-900: #171717;
+            --neutral-alpha-80: rgba(23, 23, 23, 0.8);
+            --neutral-alpha-90: rgba(250, 250, 250, 0.9);
+            
+            --space-black: #000000;
+            --success-500: #10B981;
+            --warning-500: #F59E0B;
+            --error-500: #EF4444;
+            
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04);
+            
+            --duration-fast: 200ms;
+            --duration-base: 250ms;
+            --duration-slow: 300ms;
+            --easing-default: cubic-bezier(0.4, 0.0, 0.2, 1);
+            --easing-smooth: cubic-bezier(0.4, 0.0, 0.6, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            background: var(--space-black);
+            color: var(--neutral-900);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+        }
+        
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: var(--neutral-alpha-80);
+            backdrop-filter: blur(20px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--space-xl);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--neutral-50);
+        }
+        
+        .search-container {
+            position: relative;
+            width: 600px;
+            max-width: 100%;
+        }
+        
+        .search-input {
+            width: 100%;
+            height: 56px;
+            padding: 0 var(--space-lg);
+            border: 2px solid var(--neutral-200);
+            border-radius: var(--radius-lg);
+            background: var(--neutral-50);
+            font-size: 16px;
+            font-family: var(--font-primary);
+            outline: none;
+            transition: all var(--duration-base) var(--easing-default);
+        }
+        
+        .search-input:focus {
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+        
+        .search-results {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: var(--neutral-50);
+            border: 1px solid var(--neutral-200);
+            border-radius: var(--radius-md);
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+        }
+        
+        .search-result {
+            padding: var(--space-sm) var(--space-lg);
+            cursor: pointer;
+            border-bottom: 1px solid var(--neutral-100);
+            transition: background-color var(--duration-base) var(--easing-default);
+        }
+        
+        .search-result:hover {
+            background: var(--primary-50);
+        }
+        
+        .search-result:last-child {
+            border-bottom: none;
+        }
+        
+        .search-result-name {
+            font-weight: 600;
+            color: var(--neutral-900);
+        }
+        
+        .search-result-type {
+            font-size: 14px;
+            color: var(--neutral-500);
+            margin-top: 4px;
+        }
+        
+        .context-panel {
+            position: fixed;
+            right: 0;
+            top: 80px;
+            bottom: 0;
+            width: 400px;
+            background: var(--neutral-alpha-90);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid var(--neutral-200);
+            z-index: 90;
+            overflow-y: auto;
+            padding: var(--space-xl);
+        }
+        
+        .context-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--neutral-900);
+            margin-bottom: var(--space-md);
+        }
+        
+        .context-content {
+            color: var(--neutral-700);
+            line-height: 1.6;
+        }
+        
+        .controls-panel {
+            position: fixed;
+            bottom: var(--space-xl);
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--neutral-alpha-90);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--neutral-200);
+            border-radius: var(--radius-xl);
+            padding: var(--space-lg);
+            display: flex;
+            gap: var(--space-lg);
+            align-items: center;
+            z-index: 95;
+        }
+        
+        .control-group {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+        
+        .control-button {
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--neutral-200);
+            border-radius: var(--radius-md);
+            background: var(--neutral-50);
+            color: var(--neutral-900);
+            cursor: pointer;
+            font-family: var(--font-primary);
+            font-size: 14px;
+            transition: all var(--duration-base) var(--easing-default);
+        }
+        
+        .control-button:hover {
+            background: var(--neutral-100);
+        }
+        
+        .control-button.active {
+            background: var(--primary-500);
+            color: white;
+            border-color: var(--primary-600);
+        }
+        
+        .legend-panel {
+            position: fixed;
+            top: 80px;
+            left: var(--space-xl);
+            width: 250px;
+            background: var(--neutral-alpha-90);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--neutral-200);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            z-index: 85;
+            max-height: calc(100vh - 160px);
+            overflow-y: auto;
+        }
+        
+        .legend-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--neutral-900);
+            margin-bottom: var(--space-md);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-xs);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: background-color var(--duration-base) var(--easing-default);
+        }
+        
+        .legend-item:hover {
+            background: var(--primary-50);
+        }
+        
+        .planet-color {
+            width: 12px;
+            height: 12px;
+            border-radius: var(--radius-full);
+        }
+        
+        .planet-name {
+            font-size: 14px;
+            color: var(--neutral-700);
+            flex: 1;
+        }
+        
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--space-black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            color: var(--neutral-50);
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--neutral-200);
+            border-top: 4px solid var(--primary-500);
+            border-radius: var(--radius-full);
+            animation: spin 1s linear infinite;
+            margin-bottom: var(--space-lg);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 var(--space-md);
+            }
+            
+            .search-container {
+                width: 200px;
+            }
+            
+            .context-panel {
+                width: 100vw;
+                right: -100vw;
+                transition: right var(--duration-slow) var(--easing-default);
+            }
+            
+            .context-panel.open {
+                right: 0;
+            }
+            
+            .legend-panel {
+                display: none;
+            }
+            
+            .controls-panel {
+                flex-wrap: wrap;
+                gap: var(--space-sm);
+                padding: var(--space-sm);
+            }
+            
+            .control-button {
+                padding: var(--space-xs) var(--space-sm);
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading Solar System...</div>
+    </div>
+    
+    <div id="canvas-container"></div>
+    
+    <header class="header">
+        <div class="logo">🌌 Solar System Explorer</div>
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search planets and moons..." id="search-input">
+            <div id="search-results" class="search-results" style="display: none;"></div>
+        </div>
+    </header>
+    
+    <aside id="context-panel" class="context-panel">
+        <h2 id="context-title" class="context-title">Select a celestial body</h2>
+        <div id="context-content" class="context-content">
+            Click on any planet or moon to learn more about it.
+        </div>
+    </aside>
+    
+    <aside class="legend-panel">
+        <h3 class="legend-title">Celestial Bodies</h3>
+        <div id="legend-content">
+        </div>
+    </aside>
+    
+    <div class="controls-panel">
+        <div class="control-group">
+            <button id="play-pause" class="control-button">⏸️ Pause</button>
+        </div>
+        <div class="control-group">
+            <button class="control-button speed-btn" data-speed="0.1">0.1x</button>
+            <button class="control-button speed-btn" data-speed="0.5">0.5x</button>
+            <button class="control-button speed-btn active" data-speed="1">1x</button>
+            <button class="control-button speed-btn" data-speed="2">2x</button>
+            <button class="control-button speed-btn" data-speed="5">5x</button>
+            <button class="control-button speed-btn" data-speed="10">10x</button>
+        </div>
+        <div class="control-group">
+            <button id="show-orbits" class="control-button active">Show Orbits</button>
+            <button id="show-labels" class="control-button">Show Labels</button>
+            <button id="show-spacetime" class="control-button">Show Spacetime</button>
+        </div>
+    </div>
+    
+    <script>
+        // Global variables
+        let scene, camera, renderer, controls;
+        let celestialBodies = [];
+        let selectedBody = null;
+        let isAnimating = true;
+        let animationSpeed = 1;
+        let showOrbits = true;
+        let showLabels = false;
+        let showSpacetimeGrid = false;
+        let mouse = new THREE.Vector2();
+        let raycaster = new THREE.Raycaster();
+        
+        // Celestial bodies data
+        const bodyData = {
+            sun: {
+                name: 'Sun',
+                type: 'star',
+                radius: 15,
+                color: 0xFFD700,
+                info: 'Our nearest star, providing light and energy to all planets in the solar system.'
+            },
+            mercury: {
+                name: 'Mercury',
+                type: 'planet',
+                radius: 0.8,
+                color: 0x8C7853,
+                distance: 30,
+                info: 'The smallest and innermost planet, closest to the Sun.'
+            },
+            venus: {
+                name: 'Venus',
+                type: 'planet',
+                radius: 1.2,
+                color: 0xFFC649,
+                distance: 45,
+                info: 'The hottest planet with a thick, toxic atmosphere.'
+            },
+            earth: {
+                name: 'Earth',
+                type: 'planet',
+                radius: 1.3,
+                color: 0x6B93D6,
+                distance: 60,
+                info: 'Our home planet, the only known world with life.'
+            },
+            moon: {
+                name: 'Moon',
+                type: 'moon',
+                radius: 0.35,
+                color: 0xC9C9C9,
+                distance: 65,
+                parent: 'earth',
+                info: 'Earth\'s natural satellite, causing tides and stabilizing our planet\'s rotation.'
+            },
+            mars: {
+                name: 'Mars',
+                type: 'planet',
+                radius: 1.0,
+                color: 0xCD5C5C,
+                distance: 75,
+                info: 'The red planet, home to the largest volcano in the solar system.'
+            },
+            jupiter: {
+                name: 'Jupiter',
+                type: 'planet',
+                radius: 4.5,
+                color: 0xD8CA9D,
+                distance: 120,
+                info: 'The largest planet, a gas giant with over 80 moons.'
+            },
+            saturn: {
+                name: 'Saturn',
+                type: 'planet',
+                radius: 4.0,
+                color: 0xFAD5A5,
+                distance: 180,
+                info: 'The ringed planet, famous for its spectacular ice rings.'
+            },
+            uranus: {
+                name: 'Uranus',
+                type: 'planet',
+                radius: 3.0,
+                color: 0x4FD0E0,
+                distance: 240,
+                info: 'An ice giant that rotates on its side, giving it extreme seasons.'
+            },
+            neptune: {
+                name: 'Neptune',
+                type: 'planet',
+                radius: 3.5,
+                color: 0x4169E1,
+                distance: 300,
+                info: 'The farthest planet, known for its supersonic winds.'
+            }
+        };
+        
+        // Initialize the application
+        function init() {
+            console.log('Solar System: Initializing...');
+            
+            // Create scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x000000);
+            
+            // Create camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 100, 150);
+            
+            // Create renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+            
+            // Add lighting
+            const ambientLight = new THREE.AmbientLight(0x404040, 0.4);
+            scene.add(ambientLight);
+            
+            const sunLight = new THREE.PointLight(0xffffff, 2, 1000);
+            sunLight.position.set(0, 0, 0);
+            sunLight.castShadow = true;
+            scene.add(sunLight);
+            
+            // Add starfield
+            addStarfield();
+            
+            // Create celestial bodies
+            createCelestialBodies();
+            
+            // Create legend
+            createLegend();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Start animation loop
+            animate();
+            
+            console.log('Solar System: Initialization complete');
+        }
+        
+        function addStarfield() {
+            const starGeometry = new THREE.BufferGeometry();
+            const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.5 });
+            
+            const starVertices = [];
+            for (let i = 0; i < 2000; i++) {
+                const x = (Math.random() - 0.5) * 2000;
+                const y = (Math.random() - 0.5) * 2000;
+                const z = (Math.random() - 0.5) * 2000;
+                starVertices.push(x, y, z);
+            }
+            
+            starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
+            const stars = new THREE.Points(starGeometry, starMaterial);
+            scene.add(stars);
+        }
+        
+        function createCelestialBodies() {
+            Object.keys(bodyData).forEach(bodyId => {
+                const body = bodyData[bodyId];
+                
+                // Create geometry and material
+                const geometry = new THREE.SphereGeometry(body.radius, 32, 32);
+                const material = new THREE.MeshPhongMaterial({ color: body.color });
+                const mesh = new THREE.Mesh(geometry, material);
+                
+                // Set initial position
+                mesh.position.set(body.distance || 0, 0, 0);
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
+                
+                // Store body data
+                mesh.userData = {
+                    id: bodyId,
+                    name: body.name,
+                    type: body.type,
+                    info: body.info,
+                    parent: body.parent || null,
+                    orbitSpeed: 0.01,
+                    orbitAngle: Math.random() * Math.PI * 2,
+                    originalDistance: body.distance || 0
+                };
+                
+                scene.add(mesh);
+                celestialBodies.push(mesh);
+                
+                // Add orbit path if it's a planet or moon
+                if (body.distance && body.type !== 'star') {
+                    addOrbitPath(body.distance);
+                }
+                
+                // Add label
+                if (showLabels) {
+                    addLabel(mesh, body.name);
+                }
+            });
+        }
+        
+        function addOrbitPath(radius) {
+            const geometry = new THREE.RingGeometry(radius - 0.2, radius + 0.2, 64);
+            const material = new THREE.MeshBasicMaterial({ 
+                color: 0x444444, 
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.3
+            });
+            const ring = new THREE.Mesh(geometry, material);
+            ring.rotation.x = Math.PI / 2;
+            scene.add(ring);
+        }
+        
+        function addLabel(body, text) {
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.width = 256;
+            canvas.height = 64;
+            
+            context.fillStyle = 'rgba(0, 0, 0, 0.8)';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            
+            context.fillStyle = 'white';
+            context.font = '16px Arial';
+            context.textAlign = 'center';
+            context.fillText(text, canvas.width / 2, canvas.height / 2 + 6);
+            
+            const texture = new THREE.CanvasTexture(canvas);
+            const spriteMaterial = new THREE.SpriteMaterial({ map: texture });
+            const sprite = new THREE.Sprite(spriteMaterial);
+            sprite.scale.set(8, 2, 1);
+            sprite.position.set(0, body.userData.radius + 2, 0);
+            body.add(sprite);
+        }
+        
+        function createLegend() {
+            const legendContent = document.getElementById('legend-content');
+            
+            Object.keys(bodyData).forEach(bodyId => {
+                const body = bodyData[bodyId];
+                const legendItem = document.createElement('div');
+                legendItem.className = 'legend-item';
+                legendItem.innerHTML = `
+                    <div class="planet-color" style="background-color: #${body.color.toString(16).padStart(6, '0')}"></div>
+                    <span class="planet-name">${body.name}</span>
+                `;
+                legendItem.onclick = () => selectCelestialBody(bodyId);
+                legendContent.appendChild(legendItem);
+            });
+        }
+        
+        function selectCelestialBody(bodyId) {
+            const body = celestialBodies.find(b => b.userData.id === bodyId);
+            if (!body) return;
+            
+            selectedBody = body;
+            updateContextPanel(body.userData);
+            flyToBody(body);
+        }
+        
+        function flyToBody(body) {
+            const targetPosition = body.position.clone().multiplyScalar(1.5);
+            
+            // Simple camera animation
+            let step = 0;
+            const startPosition = camera.position.clone();
+            const animationSteps = 100;
+            
+            function animateCamera() {
+                step++;
+                const ratio = step / animationSteps;
+                
+                camera.position.lerpVectors(startPosition, targetPosition, ratio);
+                camera.lookAt(body.position);
+                
+                if (step < animationSteps) {
+                    requestAnimationFrame(animateCamera);
+                }
+            }
+            
+            animateCamera();
+        }
+        
+        function updateContextPanel(userData) {
+            const title = document.getElementById('context-title');
+            const content = document.getElementById('context-content');
+            
+            title.textContent = userData.name;
+            content.innerHTML = `
+                <h3>${userData.name}</h3>
+                <p><strong>Type:</strong> ${userData.type}</p>
+                <p>${userData.info}</p>
+            `;
+        }
+        
+        function setupEventListeners() {
+            // Window resize
+            window.addEventListener('resize', onWindowResize, false);
+            
+            // Mouse interactions
+            renderer.domElement.addEventListener('mousemove', onMouseMove, false);
+            renderer.domElement.addEventListener('click', onClick, false);
+            
+            // Keyboard controls
+            document.addEventListener('keydown', onKeyDown, false);
+            
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('input', onSearchInput);
+            searchInput.addEventListener('keydown', onSearchKeyDown);
+            
+            // Control buttons
+            document.getElementById('play-pause').addEventListener('click', togglePlayPause);
+            
+            document.querySelectorAll('.speed-btn').forEach(btn => {
+                btn.addEventListener('click', () => setSpeed(parseFloat(btn.dataset.speed)));
+            });
+            
+            document.getElementById('show-orbits').addEventListener('click', toggleOrbits);
+            document.getElementById('show-labels').addEventListener('click', toggleLabels);
+            document.getElementById('show-spacetime').addEventListener('click', toggleSpacetimeGrid);
+        }
+        
+        function onMouseMove(event) {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        }
+        
+        function onClick(event) {
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(celestialBodies);
+            
+            if (intersects.length > 0) {
+                selectCelestialBody(intersects[0].object.userData.id);
+            }
+        }
+        
+        function onKeyDown(event) {
+            const moveSpeed = 5;
+            
+            switch(event.key) {
+                case 'ArrowUp':
+                    camera.position.y += moveSpeed;
+                    break;
+                case 'ArrowDown':
+                    camera.position.y -= moveSpeed;
+                    break;
+                case 'ArrowLeft':
+                    camera.position.x -= moveSpeed;
+                    break;
+                case 'ArrowRight':
+                    camera.position.x += moveSpeed;
+                    break;
+                case 'w':
+                case 'W':
+                    camera.position.z -= moveSpeed;
+                    break;
+                case 's':
+                case 'S':
+                    camera.position.z += moveSpeed;
+                    break;
+                case 'r':
+                case 'R':
+                    resetCamera();
+                    break;
+            }
+        }
+        
+        function resetCamera() {
+            camera.position.set(0, 100, 150);
+            camera.lookAt(0, 0, 0);
+        }
+        
+        function onSearchInput(event) {
+            const query = event.target.value.toLowerCase();
+            const results = document.getElementById('search-results');
+            
+            if (query.length < 2) {
+                results.style.display = 'none';
+                return;
+            }
+            
+            const matches = Object.keys(bodyData).filter(bodyId => {
+                const body = bodyData[bodyId];
+                return body.name.toLowerCase().includes(query);
+            });
+            
+            if (matches.length > 0) {
+                results.innerHTML = matches.map(bodyId => {
+                    const body = bodyData[bodyId];
+                    return `<div class="search-result" onclick="selectCelestialBody('${bodyId}')">
+                        <div class="search-result-name">${body.name}</div>
+                        <div class="search-result-type">${body.type}</div>
+                    </div>`;
+                }).join('');
+                results.style.display = 'block';
+            } else {
+                results.style.display = 'none';
+            }
+        }
+        
+        function onSearchKeyDown(event) {
+            if (event.key === 'Enter') {
+                const query = event.target.value.toLowerCase();
+                const bodyId = Object.keys(bodyData).find(id => 
+                    bodyData[id].name.toLowerCase() === query
+                );
+                
+                if (bodyId) {
+                    selectCelestialBody(bodyId);
+                    document.getElementById('search-results').style.display = 'none';
+                }
+            }
+        }
+        
+        function togglePlayPause() {
+            isAnimating = !isAnimating;
+            const btn = document.getElementById('play-pause');
+            btn.textContent = isAnimating ? '⏸️ Pause' : '▶️ Play';
+        }
+        
+        function setSpeed(speed) {
+            animationSpeed = speed;
+            document.querySelectorAll('.speed-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-speed="${speed}"]`).classList.add('active');
+        }
+        
+        function toggleOrbits() {
+            showOrbits = !showOrbits;
+            const btn = document.getElementById('show-orbits');
+            btn.textContent = showOrbits ? 'Show Orbits' : 'Hide Orbits';
+            btn.classList.toggle('active', showOrbits);
+            
+            // Toggle orbit visibility
+            scene.children.forEach(child => {
+                if (child.geometry && child.geometry.type === 'RingGeometry') {
+                    child.visible = showOrbits;
+                }
+            });
+        }
+        
+        function toggleLabels() {
+            showLabels = !showLabels;
+            const btn = document.getElementById('show-labels');
+            btn.textContent = showLabels ? 'Show Labels' : 'Hide Labels';
+            btn.classList.toggle('active', showLabels);
+            
+            // Toggle label visibility
+            celestialBodies.forEach(body => {
+                body.children.forEach(child => {
+                    if (child.material && child.material.map) {
+                        child.visible = showLabels;
+                    }
+                });
+            });
+        }
+        
+        function toggleSpacetimeGrid() {
+            showSpacetimeGrid = !showSpacetimeGrid;
+            const btn = document.getElementById('show-spacetime');
+            btn.textContent = showSpacetimeGrid ? 'Hide Spacetime' : 'Show Spacetime';
+            btn.classList.toggle('active', showSpacetimeGrid);
+            
+            // Toggle spacetime grid visibility
+            celestialBodies.forEach(body => {
+                if (body.userData.id === 'sun') return; // Don't show grid for sun
+                
+                if (showSpacetimeGrid) {
+                    addSpacetimeGrid(body);
+                } else {
+                    removeSpacetimeGrid(body);
+                }
+            });
+        }
+        
+        function addSpacetimeGrid(body) {
+            if (body.children.some(child => child.userData && child.userData.isSpacetimeGrid)) return;
+            
+            const size = 20;
+            const divisions = 10;
+            const gridHelper = new THREE.GridHelper(size, divisions, 0x00ff00, 0x00ff00);
+            gridHelper.userData = { isSpacetimeGrid: true };
+            gridHelper.material.opacity = 0.3;
+            gridHelper.material.transparent = true;
+            body.add(gridHelper);
+        }
+        
+        function removeSpacetimeGrid(body) {
+            const spacetimeGrids = body.children.filter(child => 
+                child.userData && child.userData.isSpacetimeGrid
+            );
+            spacetimeGrids.forEach(grid => body.remove(grid));
+        }
+        
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            if (isAnimating) {
+                // Update celestial body positions
+                celestialBodies.forEach(body => {
+                    if (body.userData.type !== 'star') {
+                        body.userData.orbitAngle += body.userData.orbitSpeed * animationSpeed;
+                        
+                        const distance = body.userData.originalDistance;
+                        const x = Math.cos(body.userData.orbitAngle) * distance;
+                        const z = Math.sin(body.userData.orbitAngle) * distance;
+                        
+                        body.position.set(x, 0, z);
+                    }
+                });
+            }
+            
+            renderer.render(scene, camera);
+        }
+        
+        // Initialize when page loads
+        window.addEventListener('load', () => {
+            init();
+            
+            // Hide loading screen after a short delay
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.display = 'none';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
