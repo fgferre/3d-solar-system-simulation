@@ -451,7 +451,7 @@
                 type: 'moon',
                 radius: 0.35,
                 color: 0xC9C9C9,
-                distance: 65,
+                distance: 5,
                 parent: 'earth',
                 info: 'Earth\'s natural satellite, causing tides and stabilizing our planet\'s rotation.'
             },
@@ -663,7 +663,7 @@
         }
         
         function flyToBody(body) {
-            const targetPosition = body.position.clone().multiplyScalar(1.5);
+            const targetPosition = body.getWorldPosition(new THREE.Vector3()).multiplyScalar(1.5);
             
             // Simple camera animation
             let step = 0;
@@ -910,7 +910,7 @@
             if (isAnimating) {
                 // Update celestial body positions
                 celestialBodies.forEach(body => {
-                    if (body.userData.type !== 'star') {
+                    if (body.userData.type === 'planet') {
                         body.userData.orbitAngle += body.userData.orbitSpeed * animationSpeed;
                         
                         const distance = body.userData.originalDistance;
@@ -918,6 +918,17 @@
                         const z = Math.sin(body.userData.orbitAngle) * distance;
                         
                         body.position.set(x, 0, z);
+                    } else if (body.userData.type === 'moon') {
+                        const parent = celestialBodies.find(p => p.userData.id === body.userData.parent);
+                        if (parent) {
+                            body.userData.orbitAngle += body.userData.orbitSpeed * animationSpeed * 5;
+
+                            const distance = body.userData.originalDistance;
+                            const x = parent.position.x + Math.cos(body.userData.orbitAngle) * distance;
+                            const z = parent.position.z + Math.sin(body.userData.orbitAngle) * distance;
+
+                            body.position.set(x, 0, z);
+                        }
                     }
                 });
             }
